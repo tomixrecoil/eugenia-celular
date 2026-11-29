@@ -61,7 +61,8 @@
   "stk-hidro-128225": "2026-11-28T21:49:34.941655+00:00",
   "stk-bonsa-075936": "2026-11-29T09:24:26.317095+00:00",
   "stk-terra-307092": "2026-11-29T09:39:40.073085+00:00",
-  "stk-hidro-721632": "2026-11-29T09:46:52.920708+00:00"
+  "stk-hidro-721632": "2026-11-29T09:46:52.920708+00:00",
+  "stk-herbo-543254": "2026-11-29T10:10:58.597882+00:00"
  },
  "fallas": {
   "stk-terra-199045": 6,
@@ -131,7 +132,6 @@
    "60% OFF ESTA SEMANA | ENTRA 👉"
   ],
   "herbologia": [
-   "⏳ 60% OFF + BONOS | ENTRA YA",
    "⏳ CURSO ONLINE 60% OFF | ENTRA",
    "⏳ 60% OFF ESTA SEMANA | ENTRA",
    "⏳ INFORMACION DEL CURSO",
@@ -145,7 +145,8 @@
    "🎁 TOCA MAS INFORMACION",
    "CURSO ONLINE 60% OFF | ENTRA 👉",
    "🔥 OFERTA EXCLUSIVA | ENTRA YA",
-   "🔗 60% OFF HOY | ENTRA AHORA"
+   "🔗 60% OFF HOY | ENTRA AHORA",
+   "⏳ 60% OFF + BONOS | ENTRA YA"
   ]
  },
  "pausadas": [],
@@ -154,8 +155,8 @@
  },
  "intentos": {
   "herbologia": {
-   "rid": "stk-herbo-128214",
-   "t": "2026-11-28T09:32:50"
+   "rid": "stk-herbo-543254",
+   "t": "2026-11-29T10:02:31"
   },
   "terrarios": {
    "rid": "stk-terra-307092",
