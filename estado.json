@@ -58,7 +58,8 @@
   "stk-terra-188485": "2026-11-28T10:10:05.606577+00:00",
   "stk-bonsa-501893": "2026-11-28T21:25:18.153866+00:00",
   "stk-terra-694662": "2026-11-28T21:39:54.639850+00:00",
-  "stk-hidro-128225": "2026-11-28T21:49:34.941655+00:00"
+  "stk-hidro-128225": "2026-11-28T21:49:34.941655+00:00",
+  "stk-bonsa-075936": "2026-11-29T09:24:26.317095+00:00"
  },
  "fallas": {
   "stk-terra-199045": 6,
@@ -77,7 +78,6 @@
  },
  "textos": {
   "bonsai": [
-   "🔥 60% OFF + BONOS | ENTRA YA",
    "🔗 60% OFF HOY | HAZ CLICK",
    "🎁 60% DE DESCUENTO | ENTRA YA",
    "🔥 CURSO 100% ONLINE | HAZ CLICK",
@@ -91,7 +91,8 @@
    "🎁 CURSO 100% ONLINE | HAZ CLICK",
    "🌐 60% OFF HOY | ENTRA YA",
    "💥 60% OFF HOY | ENTRA AHORA",
-   "🎁 CURSO ONLINE 60% OFF | ENTRA"
+   "🎁 CURSO ONLINE 60% OFF | ENTRA",
+   "🔥 TOCA MAS INFORMACION"
   ],
   "terrarios": [
    "CURSO ONLINE 60% OFF | ENTRA 👉",
@@ -159,8 +160,8 @@
    "t": "2026-11-28T21:32:17"
   },
   "bonsai": {
-   "rid": "stk-bonsa-501893",
-   "t": "2026-11-28T21:17:00"
+   "rid": "stk-bonsa-075936",
+   "t": "2026-11-29T09:17:24"
   },
   "hidroponia": {
    "rid": "stk-hidro-128225",
