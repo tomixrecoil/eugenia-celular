@@ -10,6 +10,8 @@ while true; do
   adb connect "$ADB_SERIAL" >/dev/null 2>&1
   if adb -s "$ADB_SERIAL" get-state >/dev/null 2>&1; then
     git pull -q --rebase -X theirs || true
+    # 02/12: con animaciones, uiautomator no lee la pantalla del editor (se colgaba 25 min)
+    for k in window_animation_scale transition_animation_scale animator_duration_scale; do adb -s "$ADB_SERIAL" shell settings put global $k 0; done
     if [ "$(cat celular_real.txt 2>/dev/null)" = "si" ]; then
       python historias_nube.py > ultima_corrida_celular.txt 2>&1
     else
