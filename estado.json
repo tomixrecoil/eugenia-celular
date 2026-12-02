@@ -98,7 +98,7 @@
   "stk-herbo-614177": 1,
   "stk-hidro-327510": 6,
   "stk-terra-338454": 1,
-  "stk-hidro-148118": 4
+  "stk-hidro-148118": 6
  },
  "textos": {
   "bonsai": [
@@ -137,8 +137,6 @@
   ],
   "hidroponia": [
    "🎓 60% OFF HOY | ENTRA AHORA",
-   "🎓 60% OFF | ENTRA AHORA",
-   "🎓 60% OFF HOY | ENTRA AHORA",
    "🎓 60% DE DESCUENTO | ENTRA YA",
    "🎓 60% DE DESCUENTO | HAZ CLICK",
    "🎓 60% OFF HOY | ENTRA YA",
@@ -150,7 +148,9 @@
    "🎁 CURSO ONLINE 60% OFF | ENTRA",
    "🎁 60% DE DESCUENTO | ENTRA YA",
    "🎁 60% OFF HOY | HAZ CLICK",
-   "🎁 OFERTA EXCLUSIVA | ENTRA YA"
+   "🎁 OFERTA EXCLUSIVA | ENTRA YA",
+   "🎁 60% OFF ESTA SEMANA | ENTRA",
+   "🎁 INFORMACION DEL CURSO"
   ],
   "herbologia": [
    "⏳ TOCA MAS INFORMACION",
@@ -172,7 +172,7 @@
  },
  "pausadas": [],
  "pausa_hasta": {
-  "hidroponia": "2026-12-02T01:07:26.614055+00:00"
+  "hidroponia": "2026-12-02T08:03:38.731406+00:00"
  },
  "intentos": {
   "herbologia": {
@@ -189,7 +189,7 @@
   },
   "hidroponia": {
    "rid": "stk-hidro-148118",
-   "t": "2026-12-02T01:33:45"
+   "t": "2026-12-02T02:00:39"
   }
  }
 }
