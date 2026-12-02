@@ -104,12 +104,13 @@
   "stk-hidro-327510": 6,
   "stk-terra-338454": 1,
   "stk-hidro-148118": 8,
-  "stk-herbo-415574": 1
+  "stk-herbo-415574": 1,
+  "stk-bonsa-996769": 2,
+  "stk-terra-307846": 2,
+  "stk-hidro-360790": 2
  },
  "textos": {
   "bonsai": [
-   "💥 60% OFF ESTA SEMANA | ENTRA",
-   "🎁 60% OFF HOY | HAZ CLICK",
    "🎁 60% DE DESCUENTO | ENTRA YA",
    "🎁 CURSO 100% ONLINE | HAZ CLICK",
    "🌐 60% OFF HOY | ENTRA YA",
@@ -122,11 +123,11 @@
    "⏳ OFERTA EXCLUSIVA | ENTRA YA",
    "⏳ 60% OFF ESTA SEMANA | ENTRA",
    "🔥 60% OFF + BONOS | ENTRA YA",
-   "60% OFF HOY | ENTRA AHORA"
+   "60% OFF HOY | ENTRA AHORA",
+   "🔥 60% OFF HOY | HAZ CLICK",
+   "🔥 60% DE DESCUENTO | ENTRA YA"
   ],
   "terrarios": [
-   "💥 60% OFF HOY | ENTRA YA",
-   "💥 60% OFF | ENTRA AHORA",
    "💥 60% DE DESCUENTO | ENTRA YA",
    "🎓 60% OFF HOY | ENTRA AHORA",
    "⏳ INFORMACION DEL CURSO",
@@ -139,11 +140,11 @@
    "💥 60% OFF HOY | ENTRA YA",
    "🔥 60% OFF HOY | HAZ CLICK",
    "🔥 60% DE DESCUENTO | ENTRA YA",
-   "60% OFF HOY | ENTRA YA"
+   "60% OFF HOY | ENTRA YA",
+   "🔗 60% DE DESCUENTO | ENTRA YA",
+   "🔗 OBTEN TUS BONOS | HAZ CLICK"
   ],
   "hidroponia": [
-   "🎁 60% OFF + BONOS | ENTRA YA",
-   "🎁 60% DE DESCUENTO | ENTRA YA",
    "🎁 60% OFF HOY | HAZ CLICK",
    "🎁 OFERTA EXCLUSIVA | ENTRA YA",
    "🎁 TOCA MAS INFORMACION",
@@ -156,7 +157,9 @@
    "TOCA MAS INFORMACION",
    "INFORMACION DEL CURSO",
    "CURSO 100% ONLINE | HAZ CLICK",
-   "CURSO ONLINE 60% OFF | ENTRA"
+   "CURSO ONLINE 60% OFF | ENTRA",
+   "⏳ 60% OFF ESTA SEMANA | ENTRA",
+   "⏳ 60% OFF + BONOS | ENTRA YA"
   ],
   "herbologia": [
    "⏳ OFERTA EXCLUSIVA | ENTRA YA",
@@ -186,16 +189,16 @@
    "t": "2026-12-02T19:07:46"
   },
   "terrarios": {
-   "rid": "stk-terra-660549",
-   "t": "2026-12-02T18:51:42"
+   "rid": "stk-terra-307846",
+   "t": "2026-12-02T21:59:47"
   },
   "bonsai": {
-   "rid": "stk-bonsa-327393",
-   "t": "2026-12-02T18:22:15"
+   "rid": "stk-bonsa-996769",
+   "t": "2026-12-02T21:56:43"
   },
   "hidroponia": {
-   "rid": "stk-hidro-813782",
-   "t": "2026-12-02T19:01:55"
+   "rid": "stk-hidro-360790",
+   "t": "2026-12-02T22:02:45"
   }
  }
 }
