@@ -3,8 +3,7 @@
 # Uso (una sola vez, en Termux):  bash celular_instalar.sh <clave-que-te-paso-Claude>
 set -e
 CLAVE="$1"; [ -n "$CLAVE" ] || { echo "Falta la clave: bash celular_instalar.sh <clave>"; exit 1; }
-pkg update -y && pkg install -y python python-pillow git android-tools ffmpeg openssl termux-api
-termux-setup-storage || true
+pkg update -y && pkg install -y python python-pillow git android-tools ffmpeg openssl-tool termux-api
 cd ~
 [ -d eugenia-celular ] || git clone https://github.com/tomixrecoil/eugenia-celular.git
 cd eugenia-celular
