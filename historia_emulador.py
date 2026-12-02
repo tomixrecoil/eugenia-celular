@@ -325,6 +325,11 @@ def poner_contrasena(usuario):
     tocar_texto(r"^(Log in|Log In|Iniciar sesión|Entrar)$", 5)
     time.sleep(12)
     print(f"contraseña puesta: {usuario}", flush=True)
+    # 02/12: qué mostró Instagram después (va cifrado en el diag; la clave no se ve en pantalla).
+    with open("editor_contrasena.png", "wb") as f:
+        subprocess.run([ADB, "-s", "emulator-5554", "exec-out", "screencap", "-p"], stdout=f)
+    if buscar(r"(?i)incorrect|incorrecta|didn.t match|no coincide|wrong password"):
+        print(f"Instagram dice que la contraseña de {usuario} es incorrecta", flush=True)
     Path("guardar_avd").write_text("1")
 
 
