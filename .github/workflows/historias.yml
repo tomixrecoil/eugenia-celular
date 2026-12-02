@@ -47,6 +47,7 @@ jobs:
       IG_PASS_BONSAI_EN_CASA_DESDE_CERO: ${{ secrets.IG_PASS_BONSAI_EN_CASA_DESDE_CERO }}
       IG_PASS_TERRARIO_ACADEMIA: ${{ secrets.IG_PASS_TERRARIO_ACADEMIA }}
       IG_PASS_ACADEMIA_HERBOLOGICA: ${{ secrets.IG_PASS_ACADEMIA_HERBOLOGICA }}
+      NOTIFY_KEY: ${{ secrets.NOTIFY_KEY }}   # 02/12: mail si el celular deja de responder
     steps:
       - uses: actions/checkout@v4
 

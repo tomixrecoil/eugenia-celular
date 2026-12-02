@@ -29,6 +29,21 @@ IG_ID = {"hidroponia": "17841462466436017", "bonsai": "17841477234572039",
          "terrarios": "17841472667208280", "herbologia": "17841422824821498"}
 
 
+def avisar_mail(asunto, texto):
+    """02/12: mail de Eugenia a Tomix (Worker eugenia-mail-recuperacion, /notify)."""
+    k = os.environ.get("NOTIFY_KEY", "")
+    if not k:
+        return
+    try:
+        req = urllib.request.Request(
+            "https://eugenia-mail-recuperacion.goldentimeshift.workers.dev/notify?key=" + urllib.parse.quote(k),
+            data=json.dumps({"subject": asunto, "text": texto}).encode(), method="POST",
+            headers={"content-type": "application/json", "user-agent": "eugenia-historias/1.0"})
+        urllib.request.urlopen(req, timeout=60).read()
+    except Exception as e:  # noqa: BLE001
+        print("no pude mandar el mail de aviso:", str(e)[:120], flush=True)
+
+
 def log(*a):
     print(datetime.now(timezone.utc).strftime("%H:%M"), *a, flush=True)
 
@@ -163,8 +178,25 @@ def main():
     # prende el emulador: así no suben la misma historia los dos.
     marca = ROOT / "celular_real.txt"
     if os.environ.get("GITHUB_ACTIONS") and marca.is_file() and marca.read_text().strip() == "si":
-        print("pendientes: 0 (las sube el celular real)")
-        return
+        # 02/12 (Tomix: "GitHub como respaldo"): el celular deja la hora en latido_celular.txt en
+        # cada vuelta (cada 15 min). Si hace más de 1 h que no aparece, las sube GitHub.
+        try:
+            latido = int((ROOT / "latido_celular.txt").read_text().split()[0])
+        except Exception:  # noqa: BLE001
+            latido = 0
+        quieto = (time.time() - latido) / 60
+        if quieto < 60:
+            print("pendientes: 0 (las sube el celular real)")
+            return
+        log(f"el celular no da señales hace {quieto:.0f} min: las subo yo (respaldo)")
+        # shortcut: un solo mail por caída gracias a la ventana de 15 min del reloj; si el reloj
+        # cambia de ritmo, guardar el aviso en estado.json
+        if 60 <= quieto < 75 and not probar:
+            avisar_mail("Eugenia: el celular de las historias dejó de responder",
+                        f"Hace {quieto:.0f} minutos que el celular del negocio no sube historias.\n"
+                        "Mientras tanto las sube GitHub con el emulador.\n\n"
+                        "Para que vuelva: fijate que esté prendido, en el wifi y con Termux abierto. "
+                        "Si se reinició, enchufalo a la PC y avisale a Claude.")
     try:
         est = json.loads(ESTADO.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001

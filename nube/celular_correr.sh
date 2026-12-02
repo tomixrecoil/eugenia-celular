@@ -17,7 +17,8 @@ while true; do
     fi
     cat ultima_corrida_celular.txt
     # el registro va al repo para poder verlo de afuera (no tiene claves: nunca se imprimen)
-    git add estado.json ultima_corrida_celular.txt && git commit -qm "historias (celular) $(date -u +%F' '%H:%M)" && git push -q || true
+    date +%s > latido_celular.txt   # GitHub lo mira: si pasa 1 h sin latido, sube él
+    git add estado.json ultima_corrida_celular.txt latido_celular.txt && git commit -qm "historias (celular) $(date -u +%F' '%H:%M)" && git push -q || true
   else
     echo "$(date) el celular no está conectado a sí mismo: volvé a activar la depuración inalámbrica"
   fi
