@@ -520,6 +520,8 @@ def publicar(nicho, archivo, texto="VER CURSO", sck="historia", cuenta="", y=0.0
     time.sleep(2)
     st = buscar(r"^Sticker\. ")
     if not st:
+        # 02/12: qué hay en pantalla (en el TCL real el sticker no aparecía con ese nombre)
+        print("en pantalla: " + " | ".join((n["desc"] or n["text"])[:40] for n in nodos() if n["desc"] or n["text"])[:900], flush=True)
         raise SystemExit("el sticker no quedó puesto")
     if not estilo_color(st):
         print("aviso: no pude dejar el sticker en colores de Instagram; sale como está")
