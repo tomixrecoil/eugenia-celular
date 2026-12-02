@@ -97,8 +97,7 @@
   "stk-bonsa-131744": 1,
   "stk-herbo-614177": 1,
   "stk-hidro-327510": 6,
-  "stk-terra-338454": 1,
-  "stk-hidro-148118": 12
+  "stk-terra-338454": 1
  },
  "textos": {
   "bonsai": [
@@ -171,9 +170,7 @@
   ]
  },
  "pausadas": [],
- "pausa_hasta": {
-  "hidroponia": "2026-12-02T10:40:01.971866+00:00"
- },
+ "pausa_hasta": {},
  "intentos": {
   "herbologia": {
    "rid": "stk-herbo-614177",

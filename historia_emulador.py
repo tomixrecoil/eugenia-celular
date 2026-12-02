@@ -360,6 +360,10 @@ def cambiar_cuenta(usuario):
         if not destino:
             break
         tocar(destino); time.sleep(6)
+    # 02/12: qué muestra Instagram al tocar la cuenta (captura cifrada + textos al log).
+    with open("editor_cambio.png", "wb") as f:
+        subprocess.run([ADB, "-s", "emulator-5554", "exec-out", "screencap", "-p"], stdout=f)
+    print("al tocar la cuenta se ve: " + " | ".join(n["text"] for n in nodos() if n["text"])[:400], flush=True)
     if resolver_desafio(usuario):
         time.sleep(5)
     if buscar(r"^(Password|Contraseña)$"):
