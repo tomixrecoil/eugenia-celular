@@ -18,7 +18,10 @@ from pathlib import Path
 SDK = Path(os.environ.get("ANDROID_SDK_ROOT", r"C:/Users/Tomix/Android/Sdk"))
 # Corre en la PC (Windows) y en GitHub (Linux, historias en la nube, 18/11).
 _EXE = ".exe" if os.name == "nt" else ""
-ADB = str(SDK / "platform-tools" / f"adb{_EXE}")
+ADB = os.environ.get("ADB") or str(SDK / "platform-tools" / f"adb{_EXE}")
+# 02/12: también corre en el celular real del negocio (Termux + depuración inalámbrica):
+# ADB_SERIAL = "127.0.0.1:<puerto>". Sin la variable, el emulador de siempre.
+SERIAL = os.environ.get("ADB_SERIAL", "emulator-5554")
 EMU = str(SDK / "emulator" / f"emulator{_EXE}")
 AVD = os.environ.get("AVD_NOMBRE", "eugenia_cel")
 BASE = "https://conocimientosdigital.pages.dev/"
@@ -27,7 +30,7 @@ BASE = "https://conocimientosdigital.pages.dev/"
 def adb(*a, salida=True):
     # 21/11: sin tope, un "uiautomator dump" colgado dejó la corrida 25 min quieta.
     try:
-        r = subprocess.run([ADB, "-s", "emulator-5554", *a], capture_output=True, text=True,
+        r = subprocess.run([ADB, "-s", SERIAL, *a], capture_output=True, text=True,
                            encoding="utf-8", errors="ignore", timeout=90)
     except subprocess.TimeoutExpired:
         print("adb no respondió en 90 s:", " ".join(a)[:80], flush=True)
@@ -36,8 +39,10 @@ def adb(*a, salida=True):
 
 
 def prender():
-    if "emulator-5554\tdevice" in subprocess.run([ADB, "devices"], capture_output=True, text=True).stdout:
+    if f"{SERIAL}\tdevice" in subprocess.run([ADB, "devices"], capture_output=True, text=True).stdout:
         return
+    if SERIAL != "emulator-5554":
+        raise SystemExit("el celular no está conectado: activá la depuración inalámbrica")
     env = dict(os.environ, ANDROID_SDK_ROOT=str(SDK), ANDROID_HOME=str(SDK))
     subprocess.Popen([EMU, "-avd", AVD, "-no-snapshot-load"], env=env,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -127,7 +132,7 @@ def _icono_color(st) -> bool:
     (naranja/rosa). Se mira el cuadrado del ícono, a la izquierda del sticker."""
     import io
     from PIL import Image
-    png = subprocess.run([ADB, "-s", "emulator-5554", "exec-out", "screencap", "-p"],
+    png = subprocess.run([ADB, "-s", SERIAL, "exec-out", "screencap", "-p"],
                          capture_output=True).stdout
     im = Image.open(io.BytesIO(png)).convert("RGB")
     a, b, c, d = st["b"]
@@ -135,6 +140,19 @@ def _icono_color(st) -> bool:
     rosas = sum(1 for r, g, bl in caja.getdata() if r > 200 and g < 120 and bl > 90)
     naranjas = sum(1 for r, g, bl in caja.getdata() if r > 220 and 70 < g < 170 and bl < 90)
     return rosas > 20 and naranjas > 10
+
+
+_TAM = []
+
+
+def esc() -> float:
+    """Ancho de la pantalla / 1080: las medidas de abajo se tomaron en el emulador (1080x2400);
+    en el celular real (TCL 405, 720x1612) se escalan. shortcut: escala lineal, calibrar con
+    --sin-publicar si el botón queda corrido."""
+    if not _TAM:
+        m = re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size").split("Override")[-1])
+        _TAM.extend([int(m.group(1)), int(m.group(2))] if m else [1080, 2400])
+    return _TAM[0] / 1080
 
 
 Y_VIDEO_PX = 130   # dónde arranca el video en la pantalla del editor de historias (1080x2400)
@@ -156,7 +174,8 @@ def _pantalla_tactil():
 def pellizcar(cx, cy, d0, d1, pasos=12):
     """Pellizco con dos dedos (separando de d0 a d1 px) centrado en (cx, cy), con sendevent."""
     dev, mx, my = _pantalla_tactil()
-    sx, sy = mx / 1080, my / 2400
+    esc()
+    sx, sy = mx / _TAM[0], my / _TAM[1]
     ev = []
     def e(t, c, v):
         ev.append(f"sendevent {dev} {t} {c} {v}")
@@ -316,10 +335,10 @@ def poner_contrasena(usuario):
         import base64
         b64 = base64.b64encode(clave.encode("utf-8")).decode()
         # Directo, sin adb(): si se cuelga, adb() imprime el comando y el log es público.
-        subprocess.run([ADB, "-s", "emulator-5554", "shell", "am", "broadcast", "-a",
+        subprocess.run([ADB, "-s", SERIAL, "shell", "am", "broadcast", "-a",
                         "ADB_INPUT_B64", "--es", "msg", b64], capture_output=True, timeout=60)
     else:
-        subprocess.run([ADB, "-s", "emulator-5554", "shell", "input", "text",
+        subprocess.run([ADB, "-s", SERIAL, "shell", "input", "text",
                         "'" + clave.replace("'", "") + "'"], capture_output=True, timeout=60)
     time.sleep(1)
     tocar_texto(r"^(Log in|Log In|Iniciar sesión|Entrar)$", 5)
@@ -327,7 +346,7 @@ def poner_contrasena(usuario):
     print(f"contraseña puesta: {usuario}", flush=True)
     # 02/12: qué mostró Instagram después (va cifrado en el diag; la clave no se ve en pantalla).
     with open("editor_contrasena.png", "wb") as f:
-        subprocess.run([ADB, "-s", "emulator-5554", "exec-out", "screencap", "-p"], stdout=f)
+        subprocess.run([ADB, "-s", SERIAL, "exec-out", "screencap", "-p"], stdout=f)
     if buscar(r"(?i)incorrect|incorrecta|didn.t match|no coincide|wrong password"):
         print(f"Instagram dice que la contraseña de {usuario} es incorrecta", flush=True)
     Path("guardar_avd").write_text("1")
@@ -362,7 +381,7 @@ def cambiar_cuenta(usuario):
         tocar(destino); time.sleep(6)
     # 02/12: qué muestra Instagram al tocar la cuenta (captura cifrada + textos al log).
     with open("editor_cambio.png", "wb") as f:
-        subprocess.run([ADB, "-s", "emulator-5554", "exec-out", "screencap", "-p"], stdout=f)
+        subprocess.run([ADB, "-s", SERIAL, "exec-out", "screencap", "-p"], stdout=f)
     print("al tocar la cuenta se ve: " + " | ".join(n["text"] for n in nodos() if n["text"])[:400], flush=True)
     if resolver_desafio(usuario):
         time.sleep(5)
@@ -492,8 +511,8 @@ def publicar(nicho, archivo, texto="VER CURSO", sck="historia", cuenta="", y=0.0
         # con algunos videos el botón es un ✓ sin texto, arriba a la derecha de "Add link" (14/11)
         t = buscar(r"^(Add link|Agregar enlace)$")
         # (19/11) antes pisaba "y" (la altura del sticker) y el sticker terminaba abajo de todo
-        yb = (t["b"][1] + t["b"][3]) // 2 if t else 593
-        adb("shell", "input", "tap", "1005", str(yb))
+        yb = (t["b"][1] + t["b"][3]) // 2 if t else int(593 * esc())
+        adb("shell", "input", "tap", str(int(1005 * esc())), str(yb))
     time.sleep(2)
     st = buscar(r"^Sticker\. ")
     if not st:
@@ -515,7 +534,7 @@ def publicar(nicho, archivo, texto="VER CURSO", sck="historia", cuenta="", y=0.0
         # historias el video arranca en la pantalla en Y_VIDEO_PX y mide 1920 de alto
         # (medido en las historias de terrarios del 23/11).
         alto = st["b"][3] - st["b"][1]
-        meta = int(Y_VIDEO_PX + 1920 * y + alto / 2)
+        meta = int((Y_VIDEO_PX + 1920 * y) * esc() + alto / 2)
         for _ in range(5):
             a_, b_, c_, d_ = st["b"]
             x0, y0 = (a_ + c_) // 2, (b_ + d_) // 2
@@ -531,10 +550,10 @@ def publicar(nicho, archivo, texto="VER CURSO", sck="historia", cuenta="", y=0.0
     st = buscar(r"^Sticker\. ") or st
     if st:
         a_, b_, c_, d_ = st["b"]
-        print(f"sticker: arriba en {(b_ - Y_VIDEO_PX) / 1920:.3f} del video, alto {d_ - b_}px, ancho {c_ - a_}px", flush=True)
+        print(f"sticker: arriba en {(b_ / esc() - Y_VIDEO_PX) / 1920:.3f} del video, alto {d_ - b_}px, ancho {c_ - a_}px", flush=True)
     # captura del editor antes de publicar, para revisar dónde quedó el botón
     with open(f"editor_{nicho}.png", "wb") as f:
-        f.write(subprocess.run([ADB, "-s", "emulator-5554", "exec-out", "screencap", "-p"],
+        f.write(subprocess.run([ADB, "-s", SERIAL, "exec-out", "screencap", "-p"],
                                capture_output=True).stdout)
     if sin_publicar:
         print("listo para publicar (no se publicó)"); return 0

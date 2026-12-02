@@ -112,7 +112,7 @@ def ajustar_duracion(src, dst):
 
 
 def emulador_vivo():
-    r = subprocess.run(["adb", "-s", "emulator-5554", "shell", "getprop", "sys.boot_completed"],
+    r = subprocess.run([os.environ.get("ADB", "adb"), "-s", os.environ.get("ADB_SERIAL", "emulator-5554"), "shell", "getprop", "sys.boot_completed"],
                        capture_output=True, text=True, timeout=30)
     return r.stdout.strip() == "1"
 
@@ -135,7 +135,7 @@ def asegurar_emulador():
     if r.returncode != 0:
         log("no volvió a prender")
         return
-    subprocess.run(["adb", "-s", "emulator-5554", "shell", "ime", "set", "com.android.adbkeyboard/.AdbIME"],
+    subprocess.run([os.environ.get("ADB", "adb"), "-s", os.environ.get("ADB_SERIAL", "emulator-5554"), "shell", "ime", "set", "com.android.adbkeyboard/.AdbIME"],
                    capture_output=True, timeout=60)
     log("emulador prendido de nuevo")
 
@@ -159,6 +159,12 @@ def texto_boton(p, est) -> str:
 
 def main():
     probar = "--probar" in sys.argv
+    # 02/12: cuando las sube el celular real del negocio (celular_real.txt con "si"), GitHub no
+    # prende el emulador: así no suben la misma historia los dos.
+    marca = ROOT / "celular_real.txt"
+    if os.environ.get("GITHUB_ACTIONS") and marca.is_file() and marca.read_text().strip() == "si":
+        print("pendientes: 0 (las sube el celular real)")
+        return
     try:
         est = json.loads(ESTADO.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
@@ -327,7 +333,7 @@ def main():
                 est.setdefault("pausa_hasta", {})[n] = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat()
                 log(f"no puede entrar a {CUENTAS[n][0]} ({fallas[rid]} intentos): 6 h en pausa")
             with open(ROOT / f"falla_{rid}.png", "wb") as f:
-                subprocess.run([he.ADB, "-s", "emulator-5554", "exec-out", "screencap", "-p"], stdout=f)
+                subprocess.run([he.ADB, "-s", he.SERIAL, "exec-out", "screencap", "-p"], stdout=f)
             he.adb("shell", "input", "keyevent", "4")
             he.tocar_texto(r"^(Discard|Descartar)$", 3)
         ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
