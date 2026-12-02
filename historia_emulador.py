@@ -217,7 +217,7 @@ def estilo_color(st):
         a, b, c, d = st["b"]
         adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2))
         time.sleep(1.5)
-        st = buscar(r"^Sticker\. ") or st
+        st = buscar(r"^Stickers?\. ") or st
     return _icono_color(st)
 
 
@@ -518,20 +518,20 @@ def publicar(nicho, archivo, texto="VER CURSO", sck="historia", cuenta="", y=0.0
         yb = (t["b"][1] + t["b"][3]) // 2 if t else int(593 * esc())
         adb("shell", "input", "tap", str(int(1005 * esc())), str(yb))
     time.sleep(2)
-    st = buscar(r"^Sticker\. ")
+    st = buscar(r"^Stickers?\. ")
     if not st:
         # 02/12: qué hay en pantalla (en el TCL real el sticker no aparecía con ese nombre)
         print("en pantalla: " + " | ".join((n["desc"] or n["text"])[:40] for n in nodos() if n["desc"] or n["text"])[:900], flush=True)
         raise SystemExit("el sticker no quedó puesto")
     if not estilo_color(st):
         print("aviso: no pude dejar el sticker en colores de Instagram; sale como está")
-    st = buscar(r"^Sticker\. ") or st
+    st = buscar(r"^Stickers?\. ") or st
     if st:
         # 23/11 (Tomix: "más grande el botón"): pellizco con dos dedos para agrandarlo.
         try:
             agrandar(st)
             time.sleep(1.5)
-            st = buscar(r"^Sticker\. ") or st
+            st = buscar(r"^Stickers?\. ") or st
         except Exception as e:  # noqa: BLE001
             print("no pude agrandar el sticker:", str(e)[:120], flush=True)
     if y and st:
@@ -548,12 +548,12 @@ def publicar(nicho, archivo, texto="VER CURSO", sck="historia", cuenta="", y=0.0
                 break
             adb("shell", "input", "swipe", str(x0), str(y0), str(x0), str(y0 + (meta - y0)), "1800")
             time.sleep(1.5)
-            st = buscar(r"^Sticker\. ") or st
+            st = buscar(r"^Stickers?\. ") or st
     # 23/11: el pellizco o el arrastre a veces cuentan como toque y cambian el estilo
     # (bonsái salió gris transparente): se vuelve a dejar en colores de Instagram al final.
     if st and not estilo_color(st):
         print("aviso: el sticker no quedó en colores de Instagram")
-    st = buscar(r"^Sticker\. ") or st
+    st = buscar(r"^Stickers?\. ") or st
     if st:
         a_, b_, c_, d_ = st["b"]
         print(f"sticker: arriba en {(b_ / esc() - Y_VIDEO_PX) / 1920:.3f} del video, alto {d_ - b_}px, ancho {c_ - a_}px", flush=True)
