@@ -107,6 +107,10 @@ def teclado_adb() -> bool:
     """True si está el teclado ADB (ADBKeyBoard, github.com/senzhk/ADBKeyBoard, instalado el
     18/11 con OK de Tomix). Con él se escriben emojis, tildes y ñ en el sticker; sin él,
     `input text` solo manda letras básicas. Lo deja elegido como teclado si hace falta."""
+    # 02/12: en el TCL real el teclado ADB no recibe el texto (no llega a mostrarse): ahí se
+    # escribe con `input text` y el botón sale sin emojis.
+    if os.environ.get("SIN_TECLADO_ADB"):
+        return False
     if "com.android.adbkeyboard" not in adb("shell", "pm", "list", "packages", "com.android.adbkeyboard"):
         return False
     if adb("shell", "settings", "get", "secure", "default_input_method").strip() != IME_ADB:

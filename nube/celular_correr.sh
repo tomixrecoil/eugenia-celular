@@ -2,7 +2,7 @@
 # 02/12/2026 — Corre en el celular del negocio: cada 15 min sube la historia que falte.
 # Lo deja andando celular_instalar.sh (y Termux:Boot al prender). Log: ~/historias.log
 . ~/.eugenia_env
-export ADB=adb ADB_SERIAL=127.0.0.1:5555
+export ADB=adb ADB_SERIAL=127.0.0.1:5555 SIN_TECLADO_ADB=1
 termux-wake-lock 2>/dev/null || true
 cd ~/eugenia-celular
 while true; do
