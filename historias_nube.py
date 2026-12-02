@@ -315,10 +315,9 @@ def main():
             # terrarios): esa cuenta queda en pausa hasta que Tomix la valide en el emulador.
             try:
                 if "código" in str(e) or he.buscar(he.DESAFIO):
-                    # No llegó el código a tiempo: 6 h de pausa para no pedirle a Instagram
-                    # aprobaciones una tras otra.
-                    est.setdefault("pausa_hasta", {})[n] = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat()
-                    log(f"Instagram pidió aprobar el ingreso en {n} y no se aprobó: 6 h en pausa")
+                    # 01/12 (Tomix: "el bot tiene que seguir reintentando"): sin pausa de 6 h;
+                    # la próxima corrida (15 min) vuelve a probar y, si ya aprobó, sube.
+                    log(f"Instagram pidió aprobar el ingreso en {n} y todavía no se aprobó: reintenta en la próxima corrida")
             except Exception:  # noqa: BLE001
                 pass
             # 25/11 (Tomix: a terrarios le saltaba "¿Fuiste tú?" cada 15 min): si no logra

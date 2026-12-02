@@ -42,6 +42,11 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
       GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      # 01/12: si Instagram pide la contraseña, el bot la pone (historia_emulador.poner_contrasena).
+      IG_PASS_ECOSISTEMA_HIDROPONICO: ${{ secrets.IG_PASS_ECOSISTEMA_HIDROPONICO }}
+      IG_PASS_BONSAI_EN_CASA_DESDE_CERO: ${{ secrets.IG_PASS_BONSAI_EN_CASA_DESDE_CERO }}
+      IG_PASS_TERRARIO_ACADEMIA: ${{ secrets.IG_PASS_TERRARIO_ACADEMIA }}
+      IG_PASS_ACADEMIA_HERBOLOGICA: ${{ secrets.IG_PASS_ACADEMIA_HERBOLOGICA }}
     steps:
       - uses: actions/checkout@v4
 
