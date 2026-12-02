@@ -171,9 +171,7 @@
   ]
  },
  "pausadas": [],
- "pausa_hasta": {
-  "hidroponia": "2026-12-02T08:03:38.731406+00:00"
- },
+ "pausa_hasta": {},
  "intentos": {
   "herbologia": {
    "rid": "stk-herbo-614177",
