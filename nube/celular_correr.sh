@@ -10,8 +10,14 @@ while true; do
   adb connect "$ADB_SERIAL" >/dev/null 2>&1
   if adb -s "$ADB_SERIAL" get-state >/dev/null 2>&1; then
     git pull -q --rebase -X theirs || true
-    python historias_nube.py
-    git add estado.json && git commit -qm "historias (celular) $(date -u +%F' '%H:%M)" && git push -q || true
+    if [ "$(cat celular_real.txt 2>/dev/null)" = "si" ]; then
+      python historias_nube.py > ultima_corrida_celular.txt 2>&1
+    else
+      echo "$(date -u) conectado; esperando que Claude lo active (celular_real.txt=si)" > ultima_corrida_celular.txt
+    fi
+    cat ultima_corrida_celular.txt
+    # el registro va al repo para poder verlo de afuera (no tiene claves: nunca se imprimen)
+    git add estado.json ultima_corrida_celular.txt && git commit -qm "historias (celular) $(date -u +%F' '%H:%M)" && git push -q || true
   else
     echo "$(date) el celular no está conectado a sí mismo: volvé a activar la depuración inalámbrica"
   fi
