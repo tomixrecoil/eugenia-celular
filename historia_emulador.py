@@ -199,7 +199,7 @@ def estilo_color(st):
 
 
 # la ubicación se rechaza siempre ("Don’t allow"): no hace falta para las historias
-CARTELES = r"^(OK|Not now|Ahora no|Aceptar|Entendido|Got it|Dismiss|Cerrar|Continue|Continuar|Don.t allow|No permitir|Skip|Omitir)$"
+CARTELES = r"^(OK|Not now|Ahora no|Aceptar|Entendido|Got it|Dismiss|Cerrar|Continue|Continuar|Don.t allow|No permitir|Skip|Omitir|Wait|Esperar)$"  # Wait: cartel "X isn't responding" (02/12)
 
 
 def cerrar_carteles(ns=None):

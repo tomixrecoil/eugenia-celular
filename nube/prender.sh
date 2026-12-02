@@ -27,4 +27,6 @@ for s in window_animation_scale transition_animation_scale animator_duration_sca
   adb shell settings put global $s 0 || true
 done
 adb shell settings put system screen_off_timeout 2147483647 || true
+# 02/12: "Pixel Launcher isn't responding" tapaba Instagram y no se abría la lista de cuentas.
+adb shell settings put global hide_error_dialogs 1 || true
 echo "prendido: $AVD"
