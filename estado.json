@@ -109,14 +109,13 @@
   "stk-terra-307846": 42,
   "stk-hidro-360790": 6,
   "stk-bonsa-382752": 58,
-  "stk-herbo-149783": 24,
+  "stk-herbo-149783": 26,
   "stk-hidro-244502": 6,
-  "stk-terra-611781": 36
+  "stk-terra-611781": 36,
+  "stk-bonsa-633505": 2
  },
  "textos": {
   "bonsai": [
-   "💥 60% OFF HOY | ENTRA YA",
-   "💥 60% OFF | EN",
    "💥 60% OFF HOY | ENTRA YA",
    "💥 60% OFF HOY | ENTRA AHORA",
    "💥 CURSO BONSAI | ENTRA AHORA",
@@ -129,7 +128,9 @@
    "💥 60% OFF | HAZ CLICK",
    "💥 60% OFF HOY | HAZ CLICK",
    "💥 60% OFF HOY | ENTRA YA",
-   "💥 60% OFF HOY | ENTRA AHORA"
+   "💥 60% OFF HOY | ENTRA AHORA",
+   "🔥 60% OFF ESTA SEMANA | ENTRA",
+   "🔥 TOCA MAS INFORMACION"
   ],
   "terrarios": [
    "💥 60% OFF HOY | ENTRA YA",
@@ -167,8 +168,6 @@
   ],
   "herbologia": [
    "🎓 60% OFF HOY | ENTRA AHORA",
-   "🎓 60% OFF + BONOS | ENTRA YA",
-   "🎓 60% OFF HOY | ENTRA AHORA",
    "🎓 60% DE DESCUENTO | ENTRA YA",
    "🎓 60% OFF | ENTRA YA",
    "🎓 60% OFF | ENTRA YA",
@@ -180,7 +179,9 @@
    "🎓 60% OFF HOY | ENTRA AHORA",
    "🎓 60% OFF | ENTRA YA",
    "🎓 60% OFF | ENTRA AHORA",
-   "🎓 60% DE DESCUENTO | ENTRA YA"
+   "🎓 60% DE DESCUENTO | ENTRA YA",
+   "🎓 60% OFF HOY | ENTRA YA",
+   "🎓 60% OFF | ENTRA YA"
   ]
  },
  "pausadas": [],
@@ -192,15 +193,15 @@
  "intentos": {
   "herbologia": {
    "rid": "stk-herbo-149783",
-   "t": "2026-12-03T20:58:53"
+   "t": "2026-12-03T21:25:13"
   },
   "terrarios": {
    "rid": "stk-terra-611781",
    "t": "2026-12-03T20:55:52"
   },
   "bonsai": {
-   "rid": "stk-bonsa-382752",
-   "t": "2026-12-03T20:53:31"
+   "rid": "stk-bonsa-633505",
+   "t": "2026-12-03T21:28:19"
   },
   "hidroponia": {
    "rid": "stk-hidro-244502",
