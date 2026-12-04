@@ -119,14 +119,12 @@
   "stk-terra-766984": 17,
   "stk-herbo-819168": 16,
   "stk-hidro-833622": 3,
-  "stk-bonsa-283040": 4,
-  "stk-terra-279238-m": 2,
-  "stk-hidro-074582": 2
+  "stk-bonsa-283040": 6,
+  "stk-terra-279238-m": 3,
+  "stk-hidro-074582": 3
  },
  "textos": {
   "bonsai": [
-   "CURSO 100% ONLINE | HAZ CLICK 👉",
-   "OFERTA EXCLUSIVA | ENTRA YA 👉",
    "CURSO ONLINE 60% OFF | ENTRA 👉",
    "60% OFF ESTA SEMANA | ENTRA 👉",
    "INFORMACION DEL CURSO 👉",
@@ -139,10 +137,11 @@
    "🌐 60% OFF HOY | ENTRA YA",
    "🌐 60% DE DESCUENTO | ENTRA YA",
    "🌐 60% OFF HOY | ENTRA AHORA",
-   "🌐 60% OFF HOY | ENTRA YA"
+   "🌐 60% OFF HOY | ENTRA YA",
+   "🌐 60% OFF HOY | ENTRA AHORA",
+   "🌐 60% OFF HOY | ENTRA AHORA"
   ],
   "terrarios": [
-   "💥 60% OFF HOY | ENTRA AHORA",
    "💥 60% OFF HOY | ENTRA AHORA",
    "💥 60% OFF HOY | ENTRA AHORA",
    "💥 60% DE DESCUENTO | ENTRA YA",
@@ -156,10 +155,10 @@
    "💥 60% OFF HOY | ENTRA YA",
    "💥 60% DE DESCUENTO | ENTRA YA",
    "⏳ 60% OFF HOY | HAZ CLICK",
-   "⏳ 60% OFF + BONOS | ENTRA YA"
+   "⏳ 60% OFF + BONOS | ENTRA YA",
+   "⏳ TOCA MAS INFORMACION"
   ],
   "hidroponia": [
-   "⏳ 60% OFF + BONOS | ENTRA YA",
    "⏳ OFERTA EXCLUSIVA | ENTRA YA",
    "⏳ TOCA MAS INFORMACION",
    "⏳ INFORMACION DEL CURSO",
@@ -173,7 +172,8 @@
    "💥 60% OFF | ENTRA YA",
    "💥 60% OFF HOY | ENTRA YA",
    "🎓 60% DE DESCUENTO | ENTRA YA",
-   "🎓 60% OFF | ENTRA YA"
+   "🎓 60% OFF | ENTRA YA",
+   "🎓 60% OFF | ENTRA AHORA"
   ],
   "herbologia": [
    "🔥 INFORMACION DEL CURSO",
@@ -195,7 +195,7 @@
  },
  "pausadas": [],
  "pausa_hasta": {
-  "hidroponia": "2026-12-04T21:41:31.203476+00:00",
+  "hidroponia": "2026-12-05T04:41:12.226400+00:00",
   "terrarios": "2026-12-04T19:54:02.988606+00:00",
   "herbologia": "2026-12-05T01:38:03.330783+00:00"
  },
@@ -206,15 +206,15 @@
   },
   "terrarios": {
    "rid": "stk-terra-279238-m",
-   "t": "2026-12-04T22:12:27"
+   "t": "2026-12-04T22:35:19"
   },
   "bonsai": {
    "rid": "stk-bonsa-283040",
-   "t": "2026-12-04T22:10:04"
+   "t": "2026-12-04T22:39:37"
   },
   "hidroponia": {
    "rid": "stk-hidro-074582",
-   "t": "2026-12-04T22:15:25"
+   "t": "2026-12-04T22:38:14"
   }
  }
 }
