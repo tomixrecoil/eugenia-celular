@@ -123,13 +123,13 @@
   "stk-terra-279238-m": 18,
   "stk-hidro-074582": 4,
   "stk-herbo-691807-m": 5,
-  "stk-bonsa-234464": 1,
-  "stk-terra-497669": 1
+  "stk-bonsa-234464": 3,
+  "stk-terra-497669": 2,
+  "stk-herbo-473774": 1,
+  "stk-hidro-840918": 1
  },
  "textos": {
   "bonsai": [
-   "🌐 60% DE DESCUENTO | ENTRA YA",
-   "🌐 CURSO DE BONSAI | ENTRA YA",
    "🌐 60% OFF HOY | ENTRA YA",
    "🌐 60% OFF HOY | ENTRA YA",
    "🌐 60% OFF HOY | ENTRA AHORA",
@@ -142,10 +142,11 @@
    "🌐 60% DE DESCUENTO | ENTRA YA",
    "🌐 60% OFF HOY | ENTRA AHORA",
    "🌐 60% OFF HOY | ENTRA YA",
-   "🔗 60% OFF HOY | HAZ CLIC"
+   "🔗 60% OFF HOY | HAZ CLIC",
+   "🔗 60% OFF HOY | ENTRA YA",
+   "🔗 60% OFF | ENTRA AHORA"
   ],
   "terrarios": [
-   "⏳ CURSO ONLINE 60% OFF | ENTRA",
    "⏳ 60% OFF ESTA SEMANA | ENTRA",
    "⏳ INFORMACION DEL CURSO",
    "⏳ CURSO 100% ONLINE | HAZ CLICK",
@@ -159,10 +160,10 @@
    "⏳ 60% OFF + BONOS | ENTRA YA",
    "⏳ TOCA MAS INFORMACION",
    "⏳ OFERTA EXCLUSIVA | ENTRA YA",
-   "⏳ CURSO ONLINE 60% OFF | ENTRA"
+   "⏳ CURSO ONLINE 60% OFF | ENTRA",
+   "⏳ 60% OFF ESTA SEMANA | ENTRA"
   ],
   "hidroponia": [
-   "⏳ TOCA MAS INFORMACION",
    "⏳ INFORMACION DEL CURSO",
    "💥 60% OFF HOY | ENTRA AHORA",
    "💥 60% OFF HOY | ENTRA AHORA",
@@ -176,10 +177,10 @@
    "🎓 60% DE DESCUENTO | ENTRA YA",
    "🎓 60% OFF | ENTRA YA",
    "🎓 60% OFF | ENTRA AHORA",
-   "🎓 60% OFF | ENTRA AHORA"
+   "🎓 60% OFF | ENTRA AHORA",
+   "🌐 60% OFF | ENTRA YA"
   ],
   "herbologia": [
-   "🔥 60% OFF HOY | HAZ CLICK",
    "🔥 60% DE DESCUENTO | ENTRA YA",
    "🔥 OFERTA EXCLUSIVA | ENTRA YA",
    "🔥 TOCA MAS INFORMACION",
@@ -193,7 +194,8 @@
    "🔥 INFORMACION DEL CURSO",
    "🔥 CURSO 100% ONLINE | HAZ CLICK",
    "🔥 60% OFF + BONOS | ENTRA YA",
-   "🔥 60% OFF HOY | HAZ CLICK"
+   "🔥 60% OFF HOY | HAZ CLICK",
+   "🎓 60% OFF HOY | ENTRA YA"
   ]
  },
  "pausadas": [],
@@ -204,20 +206,20 @@
  },
  "intentos": {
   "herbologia": {
-   "rid": "stk-herbo-691807-m",
-   "t": "2026-12-05T05:04:21"
+   "rid": "stk-herbo-473774",
+   "t": "2026-12-05T19:43:09"
   },
   "terrarios": {
    "rid": "stk-terra-497669",
-   "t": "2026-12-05T19:17:10"
+   "t": "2026-12-05T19:35:04"
   },
   "bonsai": {
    "rid": "stk-bonsa-234464",
-   "t": "2026-12-05T18:58:48"
+   "t": "2026-12-05T19:46:54"
   },
   "hidroponia": {
-   "rid": "stk-hidro-074582",
-   "t": "2026-12-05T05:24:27"
+   "rid": "stk-hidro-840918",
+   "t": "2026-12-05T19:45:14"
   }
  }
 }
