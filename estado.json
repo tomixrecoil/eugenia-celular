@@ -119,14 +119,13 @@
   "stk-terra-766984": 17,
   "stk-herbo-819168": 16,
   "stk-hidro-833622": 3,
-  "stk-bonsa-283040": 19,
-  "stk-terra-279238-m": 16,
+  "stk-bonsa-283040": 20,
+  "stk-terra-279238-m": 17,
   "stk-hidro-074582": 3,
-  "stk-herbo-691807-m": 3
+  "stk-herbo-691807-m": 4
  },
  "textos": {
   "bonsai": [
-   "🌐 60% OFF HOY | ENTRA AHORA",
    "🌐 60% OFF HOY | ENTRA AHORA",
    "🌐 60% OFF HOY | ENTRA YA",
    "🌐 60% DE DESCUENTO | ENTRA YA",
@@ -140,10 +139,10 @@
    "🌐 60% OFF HOY | ENTRA AHORA",
    "🌐 60% OFF HOY | ENTRA YA",
    "🌐 60% DE DESCUENTO | ENTRA YA",
-   "🌐 60% DE DESCUENTO | ENTRA YA"
+   "🌐 60% DE DESCUENTO | ENTRA YA",
+   "🌐 60% OFF HOY | ENTRA AHORA"
   ],
   "terrarios": [
-   "⏳ 60% OFF + BONOS | ENTRA YA",
    "⏳ TOCA MAS INFORMACION",
    "⏳ OFERTA EXCLUSIVA | ENTRA YA",
    "⏳ CURSO ONLINE 60% OFF | ENTRA",
@@ -157,7 +156,8 @@
    "⏳ 60% OFF ESTA SEMANA | ENTRA",
    "⏳ INFORMACION DEL CURSO",
    "⏳ CURSO 100% ONLINE | HAZ CLICK",
-   "⏳ 60% OFF + BONOS | ENTRA YA"
+   "⏳ 60% OFF + BONOS | ENTRA YA",
+   "⏳ TOCA MAS INFORMACION"
   ],
   "hidroponia": [
    "⏳ OFERTA EXCLUSIVA | ENTRA YA",
@@ -177,7 +177,6 @@
    "🎓 60% OFF | ENTRA AHORA"
   ],
   "herbologia": [
-   "🔥 CURSO 100% ONLINE | HAZ CLICK",
    "🔥 60% OFF + BONOS | ENTRA YA",
    "🔥 60% OFF HOY | HAZ CLICK",
    "🔥 60% DE DESCUENTO | ENTRA YA",
@@ -191,7 +190,8 @@
    "🔥 OFERTA EXCLUSIVA | ENTRA YA",
    "🔥 TOCA MAS INFORMACION",
    "🔥 INFORMACION DEL CURSO",
-   "🔥 CURSO 100% ONLINE | HAZ CLICK"
+   "🔥 CURSO 100% ONLINE | HAZ CLICK",
+   "🔥 60% OFF + BONOS | ENTRA YA"
   ]
  },
  "pausadas": [],
@@ -203,15 +203,15 @@
  "intentos": {
   "herbologia": {
    "rid": "stk-herbo-691807-m",
-   "t": "2026-12-05T03:35:14"
+   "t": "2026-12-05T04:20:09"
   },
   "terrarios": {
    "rid": "stk-terra-279238-m",
-   "t": "2026-12-05T03:40:16"
+   "t": "2026-12-05T04:23:52"
   },
   "bonsai": {
    "rid": "stk-bonsa-283040",
-   "t": "2026-12-05T03:32:56"
+   "t": "2026-12-05T04:17:21"
   },
   "hidroponia": {
    "rid": "stk-hidro-074582",
