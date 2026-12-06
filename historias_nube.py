@@ -177,7 +177,8 @@ def main():
     # 02/12: cuando las sube el celular real del negocio (celular_real.txt con "si"), GitHub no
     # prende el emulador: así no suben la misma historia los dos.
     marca = ROOT / "celular_real.txt"
-    if os.environ.get("GITHUB_ACTIONS") and marca.is_file() and marca.read_text().strip() == "si":
+    # Una prueba pedida a mano (sin publicar) corre aunque el celular real esté al día.
+    if os.environ.get("GITHUB_ACTIONS") and "--sin-publicar" not in sys.argv             and marca.is_file() and marca.read_text().strip() == "si":
         # 02/12 (Tomix: "GitHub como respaldo"): el celular deja la hora en latido_celular.txt en
         # cada vuelta (cada 15 min). Si hace más de 1 h que no aparece, las sube GitHub.
         try:
@@ -263,8 +264,6 @@ def main():
             ult = [p for p in pubs if p.get("nicho") == n and p.get("ig_media_id")]
             if ult:
                 pend.append(max(ult, key=lambda p: str(p.get("ts", ""))))
-        if "--sin-publicar" in sys.argv:
-            pend = pend[:1]
     # --solo=<nicho> (21/11, Tomix: "forzá la nube ya"): el último reel de esa cuenta,
     # tenga o no historia, sin pausas ni otras cuentas.
     solo = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--solo=")), "")
@@ -283,11 +282,12 @@ def main():
     pend.sort(key=lambda q: q["nicho"] == "hidroponia")
     # Y la que falla se reintenta una vez al final de la misma corrida.
     pend = pend + [None] + list(pend)
+    probadas = set()
     for p in pend:
         if p is None:
             log("segunda vuelta para las que fallaron")
             continue
-        if p["id"] in hechas:
+        if p["id"] in (probadas if "--sin-publicar" in sys.argv else hechas):
             continue
         n, rid = p["nicho"], p["id"]
         tmp = Path(tempfile.mkdtemp())
@@ -308,9 +308,12 @@ def main():
             if "--sin-publicar" in sys.argv:
                 he.publicar(n, str(video), texto=texto, sck=sck, cuenta=CUENTAS[n][0], y=Y_STICKER,
                             sin_publicar=True)
+                probadas.add(rid)
+                log(f"prueba sin publicar OK: {n}")
                 continue
             est.setdefault("intentos", {})[n] = {
                 "rid": rid, "t": (datetime.now(timezone.utc) - timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%S")}
+            ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
             # 22/11 (causa encontrada): en la copia, Instagram arranca en hidroponía, y esa sesión
             # tiene la verificación en dos pasos de Meta (ChallengeActivity) que tapa todo y tira
             # el emulador. Se cambia de cuenta SIN internet (Instagram no puede pedir la
