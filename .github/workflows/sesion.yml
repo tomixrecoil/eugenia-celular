@@ -62,7 +62,7 @@ jobs:
           for i in $(seq 1 60); do U=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' cf.log | head -1); [ -n "$U" ] && break; sleep 2; done
           [ -n "$U" ] || { echo "no se abrió el túnel"; tail -20 cf.log; exit 1; }
           echo "::add-mask::$U"
-          L="$U/vnc.html?autoconnect=1&resize=scale&password=$P"
+          L="$U/vnc.html?autoconnect=1&resize=off&view_clip=0&quality=4&compression=6&password=$P"
           printf '{"url":"%s","t":%s}' "$L" "$(date +%s)" > link.json
           curl -sf -X PUT -H "x-clave: $PUERTA_R2_KEY" -H "user-agent: eugenia-celular/1.0" \
             --data-binary @link.json "${PUERTA_R2_URL%/}/o/historias/codigo.json" && echo "link guardado en R2"
