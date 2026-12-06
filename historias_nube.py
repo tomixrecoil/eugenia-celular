@@ -312,6 +312,7 @@ def main():
                 he.publicar(n, str(video), texto=texto, sck=sck, cuenta=CUENTAS[n][0], y=Y_STICKER,
                             sin_publicar=True)
                 probadas.add(rid)
+                Path("guardar_avd").write_text("1")   # la cuenta abrió: se guarda con la sesión al día
                 log(f"prueba sin publicar OK: {n}")
                 continue
             est.setdefault("intentos", {})[n] = {
