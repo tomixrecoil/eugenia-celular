@@ -137,12 +137,11 @@
   "stk-hidro-632069-m": 4,
   "stk-bonsa-372129": 12,
   "stk-herbo-299886-m": 4,
-  "stk-hidro-616726": 5,
+  "stk-hidro-616726": 7,
   "stk-terra-940550": 2
  },
  "textos": {
   "bonsai": [
-   "🌐 60% DE DESCUENTO | ENTRA YA",
    "🌐 60% DE DESCUENTO | ENTRA YA",
    "🌐 60% OFF | ENTRA YA",
    "OBTEN TUS BONOS | HAZ CLICK 👉",
@@ -156,10 +155,10 @@
    "60% OFF ESTA SEMANA | ENTRA 👉",
    "INFORMACION DEL CURSO 👉",
    "60% OFF + BONOS | ENTRA YA",
-   "CURSO 100% ONLINE | HAZ CLICK"
+   "CURSO 100% ONLINE | HAZ CLICK",
+   "OFERTA EXCLUSIVA | ENTRA YA 👉"
   ],
   "terrarios": [
-   "⏳ CURSO ONLINE 60% OFF | ENTRA",
    "⏳ 60% OFF ESTA SEMANA | ENTRA",
    "⏳ INFORMACION DEL CURSO",
    "⏳ CURSO 100% ONLINE | HAZ CLICK",
@@ -173,11 +172,10 @@
    "🔗 60% OFF HOY | ENTRA AHORA",
    "🎁 OFERTA EXCLUSIVA | ENTRA YA",
    "🎁 60% OFF + BONOS | ENTRA YA",
-   "CURSO 100% ONLINE | HAZ CLICK"
+   "CURSO 100% ONLINE | HAZ CLICK",
+   "🎁 60% DE DESCUENTO | ENTRA YA"
   ],
   "hidroponia": [
-   "🎓 60% OFF | ENTRA AHORA",
-   "🎓 60% OFF | ENTRA AHORA",
    "🌐 60% OFF | ENTRA YA",
    "🌐 60% OFF HOY | HAZ CLICK",
    "🌐 60% OFF HOY | ENTRA AHORA",
@@ -190,10 +188,11 @@
    "🔗 60% DE DESCUENTO | ENTRA YA",
    "🔗 60% OFF HOY | ENTRA AHORA",
    "60% OFF HOY | ENTRA AHORA",
-   "60% OFF HOY | HAZ CLICK"
+   "60% OFF HOY | HAZ CLICK",
+   "🔗 60% OFF HOY | HAZ CLIC",
+   "🔗 60% OFF | ENTRA AHORA"
   ],
   "herbologia": [
-   "🎓 60% OFF | ENTRA YA",
    "🎓 60% OFF | ENTRA YA",
    "🎓 60% OFF HOY | ENTRA AHORA",
    "🎓 60% DE DESCUENTO | ENTRA YA",
@@ -207,12 +206,13 @@
    "🌐 60% OFF HOY | ENTRA YA",
    "🌐 60% OFF HOY | ENTRA AHORA",
    "🌐 60% OFF HOY | ENTRA AHORA",
-   "60% DE DESCUENTO | ENTRA YA"
+   "60% DE DESCUENTO | ENTRA YA",
+   "🌐 60% OFF HOY | ENTRA YA"
   ]
  },
  "pausadas": [],
  "pausa_hasta": {
-  "hidroponia": "2026-12-06T19:47:45.163493+00:00",
+  "hidroponia": "2026-12-06T22:47:41.080148+00:00",
   "terrarios": "2026-12-06T13:09:18.827332+00:00",
   "herbologia": "2026-12-06T17:05:42.933332+00:00"
  },
