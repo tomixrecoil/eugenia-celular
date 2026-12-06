@@ -34,9 +34,7 @@ jobs:
           bash nube/copia.sh restaurar
       - name: Prender sin red, limpiar y guardar
         run: |
-          mkdir -p ~/.android; printf '%s
-' "$ADB_KEY" > ~/.android/adbkey; printf '%s
-' "$ADB_KEY_PUB" > ~/.android/adbkey.pub; chmod 600 ~/.android/adbkey
+          mkdir -p ~/.android; printf '%s\n' "$ADB_KEY" > ~/.android/adbkey; printf '%s\n' "$ADB_KEY_PUB" > ~/.android/adbkey.pub; chmod 600 ~/.android/adbkey
           adb start-server || true
           ok=0
           for intento in 1 2 3 4; do
