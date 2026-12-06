@@ -243,6 +243,10 @@ def en_verificacion() -> bool:
     return bool(m and "challenge" in m.group(0).lower())
 
 
+LISTA_ABIERTA = (r"^(Use another profile|Create new account|Add (Instagram )?account|Log into existing account"
+                 r"|Agregar cuenta( de Instagram)?|Usar otro perfil|Crear (una )?cuenta( nueva)?)$")
+
+
 def _lista_cuentas():
     """Abre la lista de cuentas (mantener apretado el ícono del perfil) y la devuelve:
     el primer usuario es la cuenta activa."""
@@ -285,7 +289,9 @@ def _lista_cuentas():
             time.sleep(2.5)
             ns = nodos()
             us = [n for n in ns if re.fullmatch(r"[a-z0-9._]+", n["text"])]
-            if us:
+            # 06/12: la lista está abierta solo si se ve "agregar cuenta"; si no, esos nombres son
+            # del inicio (bonsái e hidroponía "no estaban" y sí estaban).
+            if us and buscar(LISTA_ABIERTA, ns):
                 return us, ns
         time.sleep(1)
     raise SystemExit("no pude abrir la lista de cuentas de Instagram")

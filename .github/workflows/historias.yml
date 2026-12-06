@@ -90,13 +90,6 @@ jobs:
         timeout-minutes: 20
         run: python3 borrar_historias.py "${{ inputs.borrar }}"
 
-      - name: Respaldo por la API
-        # 06/12 (Tomix: "cada reel, su historia, siempre"): lo que el emulador no subió (90 min o
-        # 2 fallas) sale por la API oficial. Corre aunque el emulador no haya prendido.
-        if: ${{ !cancelled() && steps.pend.outputs.n != '0' && inputs.borrar == '' }}
-        timeout-minutes: 20
-        run: python3 historias_nube.py --api
-
       - name: Guardar el celular (seguro)
         # Solo si subió alguna historia y el emulador sigue vivo (un disco de un emulador
         # caído puede quedar a medio escribir).

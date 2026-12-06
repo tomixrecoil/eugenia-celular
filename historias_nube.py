@@ -111,44 +111,6 @@ def historias_vivas(n):
     return {x["id"] for x in s.get("data", [])}
 
 
-def historia_api(p):
-    """06/12 (Tomix: "cada reel, su historia, siempre; todo en la nube"): si el emulador no
-    pudo, la historia sale por la API oficial de Instagram (la misma de los reels).
-    shortcut: la API no permite el sticker de link; la historia sale sin botón."""
-    n = p["nicho"]
-    tb = os.environ["META_PAGE_ACCESS_TOKEN"].strip()
-    tok = json.load(urllib.request.urlopen(
-        f"{GRAPH}/{CUENTAS[n][1]}?fields=access_token&access_token={tb}", timeout=60))["access_token"]
-    tmp = Path(tempfile.mkdtemp())
-    src = tmp / "reel.mp4"
-    bajar_reel(p, src)
-    dst = ajustar_duracion(src, tmp / "historia.mp4")
-    base = (p.get("r2_url") or "https://marketing-ig-scheduler.goldentimeshift.workers.dev/v/reels/x").rsplit("/reels/", 1)[0]
-    key = f"reels/{p['id']}.mp4" if dst == src and p.get("r2_url") else f"reels/historia-{p['id']}.mp4"
-    if key.startswith("reels/historia-"):     # versión de <= 60 s, servida por el Worker (/v/)
-        req = urllib.request.Request(os.environ["PUERTA_R2_URL"].strip().rstrip("/") + "/o/" + key,
-                                     data=dst.read_bytes(), method="PUT")
-        req.add_header("x-clave", os.environ["PUERTA_R2_KEY"].strip())
-        req.add_header("user-agent", "eugenia-historias/1.0")
-        req.add_header("content-type", "video/mp4")
-        urllib.request.urlopen(req, timeout=600).read()
-
-    def post(ruta, **kw):
-        kw["access_token"] = tok
-        return json.load(urllib.request.urlopen(urllib.request.Request(
-            f"{GRAPH}/{ruta}", data=urllib.parse.urlencode(kw).encode(), method="POST"), timeout=120))
-    cid = post(f"{IG_ID[n]}/media", media_type="STORIES", video_url=f"{base}/{key}")["id"]
-    for _ in range(60):
-        st = json.load(urllib.request.urlopen(
-            f"{GRAPH}/{cid}?fields=status_code&access_token={tok}", timeout=60)).get("status_code")
-        if st == "FINISHED":
-            break
-        if st == "ERROR":
-            raise RuntimeError("Instagram rechazó el video de la historia")
-        time.sleep(10)
-    return post(f"{IG_ID[n]}/media_publish", creation_id=cid)["id"]
-
-
 def ajustar_duracion(src, dst):
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                 "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout.strip() or 0)
@@ -310,25 +272,6 @@ def main():
         ult = [p for p in pubs if p.get("nicho") == solo and p.get("ig_media_id")]
         pend = [max(ult, key=lambda p: str(p.get("ts", "")))] if ult else []
     log(f"pendientes: {len(pend)}")
-    # 06/12: --api = respaldo en la nube. La historia de un reel que pasó 90 min sin salir por el
-    # emulador (o que falló 2 veces) sale por la API oficial, sin depender de sesiones.
-    if "--api" in sys.argv:
-        ahora_ts = datetime.now(timezone.utc).timestamp()
-        for q in pend:
-            try:
-                edad = ahora_ts - datetime.fromisoformat(str(q["ts"]).replace("Z", "+00:00")).timestamp()
-            except ValueError:
-                edad = 0
-            if edad < 90 * 60 and fallas.get(q["id"], 0) < 2:
-                continue
-            try:
-                mid = historia_api(q)
-                hechas[q["id"]] = datetime.now(timezone.utc).isoformat()
-                log(f"historia subida por la API (sin botón): {q['nicho']} {q['id']} -> {mid}")
-            except Exception as e:  # noqa: BLE001
-                log(f"no pude subir por la API {q['nicho']} {q['id']}: {str(e)[:200]}")
-        ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
-        return
     for p in pend:
         log("  ·", p["nicho"], p["id"], p["ts"])
     if probar or not pend:
