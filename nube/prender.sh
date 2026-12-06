@@ -13,13 +13,21 @@ chmod 600 ~/.android/adbkey
 adb kill-server >/dev/null 2>&1 || true
 adb start-server >/dev/null 2>&1 || { sleep 2; adb start-server >/dev/null 2>&1 || true; }
 W="-no-window"; [ -n "$VENTANA" ] && W=""
-nohup emulator -avd "$AVD" $W -no-audio -no-boot-anim -no-snapshot -no-metrics \
-  -gpu swiftshader_indirect -memory 4096 -cores 4 -accel on "$@" >> emulador.log 2>&1 &
+# 06/12: o arranca en 40-110 s o se cuelga para siempre (misma copia): se corta a los 3 min y se
+# vuelve a prender, hasta 4 veces, en vez de esperar 7 min y rendirse.
 ok=0
-for i in $(seq 1 90); do
-  b=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -dc '0-9')
-  [ "$b" = "1" ] && ok=1 && break
+for intento in 1 2 3 4; do
+  nohup emulator -avd "$AVD" $W -no-audio -no-boot-anim -no-snapshot -no-metrics     -gpu swiftshader_indirect -memory 4096 -cores 4 -accel on "$@" >> emulador.log 2>&1 &
+  for i in $(seq 1 36); do
+    b=$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -dc '0-9') || true
+    [ "$b" = "1" ] && ok=1 && break
+    sleep 5
+  done
+  [ $ok = 1 ] && break
+  echo "arranque colgado (intento $intento, $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)): lo vuelvo a prender"
+  pkill -9 -f qemu-system || true
   sleep 5
+  find "${ANDROID_AVD_HOME:-$HOME/.android/avd}" -name '*.lock' -exec rm -rf {} + 2>/dev/null || true
 done
 [ $ok = 1 ] || { echo "no terminó de arrancar"; tail -40 emulador.log; exit 1; }
 adb shell input keyevent 82 || true
