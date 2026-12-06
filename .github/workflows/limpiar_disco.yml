@@ -1,0 +1,62 @@
+name: Limpiar el disco del celular
+# 06/12: el disco lleno no dejaba prender el emulador. Prueba en varias máquinas, sin red (no toca
+# Instagram); la primera que prende borra los videos viejos del bot y guarda la copia. Las demás no
+# guardan: el release se llama igual para toda la corrida y solo se puede crear una vez.
+on: workflow_dispatch
+concurrency:
+  group: celular
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  arranque:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EMU_CLAVE: ${{ secrets.EMU_CLAVE }}
+      ADB_KEY: ${{ secrets.ADB_KEY }}
+      ADB_KEY_PUB: ${{ secrets.ADB_KEY_PUB }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /usr/local/lib/android/sdk/system-images/android-34/google_apis_playstore/x86_64
+            /usr/local/lib/android/sdk/emulator
+          key: android34-playstore-x86_64-v1
+      - run: |
+          bash nube/preparar.sh
+          bash nube/copia.sh restaurar
+      - name: Prender sin red, limpiar y guardar
+        run: |
+          mkdir -p ~/.android; printf '%s
+' "$ADB_KEY" > ~/.android/adbkey; printf '%s
+' "$ADB_KEY_PUB" > ~/.android/adbkey.pub; chmod 600 ~/.android/adbkey
+          adb start-server || true
+          ok=0
+          for intento in 1 2 3 4; do
+            nohup emulator -avd eugenia_cel -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -dns-server 127.0.0.1 -gpu swiftshader_indirect -memory 4096 -cores 4 -accel on > k.log 2>&1 &
+            for i in $(seq 1 48); do
+              b=$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -dc '0-9') || true
+              [ "$b" = 1 ] && ok=1 && break
+              # aunque no termine de arrancar, si la memoria ya está montada se puede hacer lugar
+              timeout 15 adb shell 'rm -f /sdcard/Pictures/historia_[0-9]*.*' >/dev/null 2>&1 || true
+              sleep 5
+            done
+            [ $ok = 1 ] && break
+            echo "intento $intento: colgado | $(timeout 10 adb shell df -h /data 2>&1 | tail -1)"
+            adb emu kill >/dev/null 2>&1 || true; sleep 8; pkill -f qemu-system || true; sleep 5
+          done
+          [ $ok = 1 ] || { echo "LIMPIEZA: no prendió"; exit 1; }
+          sleep 20
+          echo "LIMPIEZA antes: $(adb shell df -h /data | tail -1) | videos: $(adb shell 'ls /sdcard/Pictures | grep -c historia_')"
+          adb shell 'rm -f /sdcard/Pictures/historia_[0-9]*.*' || true
+          adb shell pm trim-caches 999G || true
+          sleep 15
+          echo "LIMPIEZA despues: $(adb shell df -h /data | tail -1) | videos: $(adb shell 'ls /sdcard/Pictures | grep -c historia_')"
+          bash nube/copia.sh guardar && echo "LIMPIEZA: copia guardada"

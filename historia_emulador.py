@@ -428,6 +428,9 @@ def publicar(nicho, archivo, texto="VER CURSO", sck="historia", cuenta="", y=0.0
         cambiar_cuenta(cuenta)
     es_video = Path(archivo).suffix.lower() in (".mp4", ".mov")
     tipo = "video" if es_video else "images"
+    # 06/12: los videos de las historias anteriores nunca se borraban: llenaron el disco del
+    # emulador ("No space left on device") y dejó de prender. Solo los que copió el bot.
+    adb("shell", "rm -f /sdcard/Pictures/historia_[0-9]*.*")
     nombre = f"historia_{int(time.time())}{Path(archivo).suffix.lower()}"
     adb("push", archivo, f"/sdcard/Pictures/{nombre}")
     adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
