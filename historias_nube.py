@@ -312,6 +312,8 @@ def main():
                 he.publicar(n, str(video), texto=texto, sck=sck, cuenta=CUENTAS[n][0], y=Y_STICKER,
                             sin_publicar=True)
                 probadas.add(rid)
+                est.setdefault("pausa_hasta", {})[n + PAUSA_DE] = ""   # entró: fuera la pausa de un intento anterior
+                ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
                 Path("guardar_avd").write_text("1")   # la cuenta abrió: se guarda con la sesión al día
                 log(f"prueba sin publicar OK: {n}")
                 continue
@@ -342,6 +344,7 @@ def main():
                     raise RuntimeError("Instagram no muestra la historia nueva después de 10 min")
                 time.sleep(120)       # que termine de subir antes de seguir
             hechas[rid] = datetime.now(timezone.utc).isoformat()
+            est.setdefault("pausa_hasta", {})[n + PAUSA_DE] = ""   # entró: fuera la pausa de un intento anterior
             # 21/11 (Tomix: "que recuerde el celular"): si subió al menos una, al terminar se
             # guarda el emulador tal como quedó (sesiones al día) y la próxima arranca de acá.
             Path("guardar_avd").write_text("1")
