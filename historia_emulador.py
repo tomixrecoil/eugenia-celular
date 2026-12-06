@@ -329,40 +329,6 @@ def resolver_desafio(usuario, minutos=20):
     raise SystemExit(f"Instagram pide aprobar el ingreso de {usuario} y no se aprobó en {minutos} min (código)")
 
 
-def poner_contrasena(usuario):
-    """01/12 (Tomix: "si Instagram pide la contraseña, el bot la pone"). Sale del secret
-    IG_PASS_<USUARIO> (ecosistema.hidroponico -> IG_PASS_ECOSISTEMA_HIDROPONICO)."""
-    clave = os.environ.get("IG_PASS_" + re.sub(r"\W", "_", usuario).upper(), "")
-    if not clave:
-        raise SystemExit(f"Instagram pide la contraseña de {usuario} y no está cargada")
-    ns = nodos()
-    campo = buscar(r"^(Password|Contraseña)$", [n for n in ns if n["edit"]]) or \
-        next((n for n in reversed(ns) if n["edit"]), None)
-    if not campo:
-        raise SystemExit(f"Instagram pide la contraseña de {usuario}: no encuentro el campo")
-    tocar(campo); time.sleep(1)
-    if teclado_adb():
-        import base64
-        b64 = base64.b64encode(clave.encode("utf-8")).decode()
-        # Directo, sin adb(): si se cuelga, adb() imprime el comando y el log es público.
-        subprocess.run([ADB, "-s", SERIAL, "shell", "am", "broadcast", "-a",
-                        "ADB_INPUT_B64", "--es", "msg", b64], capture_output=True, timeout=60)
-    else:
-        subprocess.run([ADB, "-s", SERIAL, "shell", "input", "text",
-                        "'" + clave.replace("'", "") + "'"], capture_output=True, timeout=60)
-    time.sleep(1)
-    tocar_texto(r"^(Log in|Log In|Iniciar sesión|Entrar)$", 5)
-    time.sleep(12)
-    print(f"contraseña puesta: {usuario}", flush=True)
-    # 02/12: qué mostró Instagram después (va cifrado en el diag; la clave no se ve en pantalla).
-    with open("editor_contrasena.png", "wb") as f:
-        subprocess.run([ADB, "-s", SERIAL, "exec-out", "screencap", "-p"], stdout=f)
-    if buscar(r"(?i)incorrect|incorrecta|didn.t match|no coincide|wrong password"):
-        print(f"Instagram dice que la contraseña de {usuario} es incorrecta", flush=True)
-    # 06/12: la copia del celular se guarda solo si sube una historia (con la contraseña sola
-    # se guardaban sesiones rotas y el emulador después no prendía).
-
-
 def cambiar_cuenta(usuario):
     """Pasa a la cuenta pedida. Las 4 cuentas están abiertas en la app del emulador
     (Tomix, 14/11). Si Instagram pide la contraseña, la pone el bot (01/12)."""
@@ -396,10 +362,12 @@ def cambiar_cuenta(usuario):
     print("al tocar la cuenta se ve: " + " | ".join(n["text"] for n in nodos() if n["text"])[:400], flush=True)
     if resolver_desafio(usuario):
         time.sleep(5)
+    # 06/12 (Tomix: "que no me pregunte nunca más para iniciar sesión"): si la sesión está cerrada
+    # no se intenta entrar. La pantalla trae otro usuario cargado (+15551234567), el ingreso nunca
+    # funcionó y cada intento le mandaba un aviso al celular. Se abre a mano en "Sesión en vivo".
     if buscar(r"^(Password|Contraseña)$"):
-        poner_contrasena(usuario)
-        if resolver_desafio(usuario):
-            time.sleep(5)
+        adb("shell", "am", "force-stop", "com.instagram.android")
+        raise SystemExit(f"no cambió de cuenta: la sesión de {usuario} está cerrada")
     us, ns = _lista_cuentas()
     activa = us[0]["text"]
     adb("shell", "input", "keyevent", "4"); time.sleep(1)
