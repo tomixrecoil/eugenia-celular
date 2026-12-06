@@ -353,7 +353,8 @@ def poner_contrasena(usuario):
         subprocess.run([ADB, "-s", SERIAL, "exec-out", "screencap", "-p"], stdout=f)
     if buscar(r"(?i)incorrect|incorrecta|didn.t match|no coincide|wrong password"):
         print(f"Instagram dice que la contraseña de {usuario} es incorrecta", flush=True)
-    Path("guardar_avd").write_text("1")
+    # 06/12: la copia del celular se guarda solo si sube una historia (con la contraseña sola
+    # se guardaban sesiones rotas y el emulador después no prendía).
 
 
 def cambiar_cuenta(usuario):
