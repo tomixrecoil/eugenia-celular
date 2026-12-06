@@ -24,6 +24,9 @@ CUENTAS = {               # nicho: (usuario de Instagram, página de Facebook)
     "terrarios": ("terrario.academia", "227267413796018"),
     "herbologia": ("academia.herbologica", "1094407060431618"),
 }
+# 06/12: cada celular tiene su pausa: hidroponía no puede entrar en el emulador de GitHub, y esa
+# pausa frenaba también al TCL, que la tiene abierta.
+PAUSA_DE = "" if os.environ.get("GITHUB_ACTIONS") else "@celular"
 GRAPH = "https://graph.facebook.com/v21.0"
 IG_ID = {"hidroponia": "17841462466436017", "bonsai": "17841477234572039",
          "terrarios": "17841472667208280", "herbologia": "17841422824821498"}
@@ -213,7 +216,7 @@ def main():
             if p.get("nicho") in CUENTAS and p.get("id") and p["id"] not in hechas
             and str(p.get("ts", "")) >= max(est["desde"], limite)
             and p.get("ig_media_id") and p.get("nicho") not in est.get("pausadas", [])
-            and est.get("pausa_hasta", {}).get(p.get("nicho"), "") < ahora.isoformat()]
+            and est.get("pausa_hasta", {}).get(str(p.get("nicho")) + PAUSA_DE, "") < ahora.isoformat()]
     # 22/11 (Tomix: "la historia de su video más reciente"): por cuenta, solo el último reel.
     # Antes se encolaban todos los de las últimas horas y uno viejo que no quedó anotado se
     # subía dos veces (hidro 21/11 22:40 y 22/11 10:58) mientras el nuevo esperaba atrás.
@@ -348,7 +351,7 @@ def main():
             if "verificación de Meta" in str(e):
                 # No se insiste (cada intento la empeora) ni se reinicia el emulador: 6 h de
                 # pausa para esa cuenta y se corta la corrida. Se destraba con "Sesión en vivo".
-                est.setdefault("pausa_hasta", {})[n] = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat()
+                est.setdefault("pausa_hasta", {})[n + PAUSA_DE] = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat()
                 log(f"Instagram pide verificar la identidad en {n}: corrida cortada, 6 h en pausa")
                 break
             # 21/11: Instagram pidió un código por mail a herbología (control de seguridad por
@@ -365,7 +368,7 @@ def main():
             # cambiar a la cuenta 3 veces, esa cuenta queda 6 h en pausa (le falta la sesión:
             # se destraba con "Sesión en vivo").
             if "no cambió de cuenta" in str(e) and fallas[rid] >= 3:
-                est.setdefault("pausa_hasta", {})[n] = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat()
+                est.setdefault("pausa_hasta", {})[n + PAUSA_DE] = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat()
                 log(f"no puede entrar a {CUENTAS[n][0]} ({fallas[rid]} intentos): 6 h en pausa")
             with open(ROOT / f"falla_{rid}.png", "wb") as f:
                 subprocess.run([he.ADB, "-s", he.SERIAL, "exec-out", "screencap", "-p"], stdout=f)
