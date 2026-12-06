@@ -84,7 +84,8 @@
   "stk-terra-940550": "2026-12-06T14:58:11.119616+00:00",
   "stk-herbo-299886-m": "2026-12-06T15:03:09.043857+00:00",
   "stk-hidro-616726": "2026-12-06T15:10:58.621199+00:00",
-  "stk-bonsa-372129": "2026-12-06T15:11:36.741805+00:00"
+  "stk-bonsa-372129": "2026-12-06T15:11:36.741805+00:00",
+  "stk-bonsa-914400": "2026-12-06T21:28:47.780439+00:00"
  },
  "fallas": {
   "stk-terra-199045": 6,
@@ -142,7 +143,6 @@
  },
  "textos": {
   "bonsai": [
-   "🌐 60% OFF | ENTRA YA",
    "OBTEN TUS BONOS | HAZ CLICK 👉",
    "60% OFF ESTA SEMANA | ENTRA 👉",
    "INFORMACION DEL CURSO 👉",
@@ -156,7 +156,8 @@
    "60% OFF + BONOS | ENTRA YA",
    "CURSO 100% ONLINE | HAZ CLICK",
    "OFERTA EXCLUSIVA | ENTRA YA 👉",
-   "TOCA MAS INFORMACION 👉"
+   "TOCA MAS INFORMACION 👉",
+   "🎁 60% OFF HOY | HAZ CLICK"
   ],
   "terrarios": [
    "⏳ INFORMACION DEL CURSO",
@@ -211,7 +212,9 @@
   ]
  },
  "pausadas": [],
- "pausa_hasta": {},
+ "pausa_hasta": {
+  "bonsai": ""
+ },
  "intentos": {
   "herbologia": {
    "rid": "stk-herbo-299886-m",
@@ -222,8 +225,8 @@
    "t": "2026-12-06T14:51:14"
   },
   "bonsai": {
-   "rid": "stk-bonsa-372129",
-   "t": "2026-12-06T15:02:41"
+   "rid": "stk-bonsa-914400",
+   "t": "2026-12-06T21:17:18"
   },
   "hidroponia": {
    "rid": "stk-hidro-616726",
