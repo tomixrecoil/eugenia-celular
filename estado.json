@@ -91,7 +91,8 @@
   "stk-hidro-170656-m": "2026-12-06T22:14:50.050244+00:00",
   "stk-hidro-225430": "2026-12-07T09:27:38.096012+00:00",
   "stk-bonsa-140129": "2026-12-07T09:41:29.537384+00:00",
-  "stk-terra-402261": "2026-12-07T09:52:01.276925+00:00"
+  "stk-terra-402261": "2026-12-07T09:52:01.276925+00:00",
+  "stk-herbo-287126-m": "2026-12-07T10:15:41.250399+00:00"
  },
  "fallas": {
   "stk-terra-199045": 6,
@@ -200,7 +201,6 @@
    "💥 60% DE DESCUENTO | ENTRA YA"
   ],
   "herbologia": [
-   "🎓 60% DE DESCUENTO | ENTRA YA",
    "🎓 60% OFF HOY | ENTRA YA",
    "🎓 60% OFF HOY | ENTRA AHORA",
    "🎓 60% OFF HOY | ENTRA YA",
@@ -214,7 +214,8 @@
    "60% DE DESCUENTO | ENTRA YA",
    "🌐 60% OFF HOY | ENTRA YA",
    "🌐 60% OFF | ENTRA AHORA",
-   "🎓 60% OFF | ENTRA YA"
+   "🎓 60% OFF | ENTRA YA",
+   "🌐 60% OFF HOY | ENTRA YA"
   ]
  },
  "pausadas": [],
@@ -226,8 +227,8 @@
  },
  "intentos": {
   "herbologia": {
-   "rid": "stk-herbo-681313-m",
-   "t": "2026-12-06T21:48:03"
+   "rid": "stk-herbo-287126-m",
+   "t": "2026-12-07T10:01:33"
   },
   "terrarios": {
    "rid": "stk-terra-402261",
